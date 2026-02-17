@@ -4,7 +4,7 @@ import {
     Container, Paper, Typography, TextField, Button, Box, Alert, CircularProgress
 } from '@mui/material';
 
-const API_URL = 'http://localhost:3000';
+import { API_URL } from '../services/api';
 
 export default function RegisterPage() {
     const [formData, setFormData] = useState({
