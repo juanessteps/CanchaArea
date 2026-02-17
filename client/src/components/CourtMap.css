@@ -1,0 +1,187 @@
+.court-map-container {
+    padding: 20px;
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    margin: 20px 0;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.court-map-title {
+    color: #ccff00;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.map-layout {
+    display: grid;
+    /* 12 columns for flexible spacing */
+    grid-template-columns: repeat(12, 1fr);
+    /* 4 main rows - REVERSED HEIGHTS (Big/Big to Medium to Big/Stacked) */
+    grid-template-rows: 120px 120px 80px 80px;
+    gap: 10px;
+    max-width: 1000px;
+    margin: 0 auto;
+    background-image:
+        repeating-linear-gradient(#2a2a2a 0 1px, transparent 1px 100%),
+        repeating-linear-gradient(90deg, #2a2a2a 0 1px, transparent 1px 100%);
+    background-size: 50px 50px;
+    padding: 20px;
+    border: 2px solid #333;
+    position: relative;
+    border-radius: 8px;
+}
+
+/* Court Base Style */
+.court-node {
+    background-color: #2e7d32;
+    border: 2px solid #fff;
+    border-radius: 4px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.court-node.synthetic {
+    background-color: #006064;
+    border-color: #4dd0e1;
+}
+
+.court-node:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(0, 255, 0, 0.2);
+    z-index: 10;
+}
+
+.court-node h4 {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px black;
+}
+
+.court-info {
+    font-size: 0.7rem;
+    margin-top: 2px;
+    opacity: 0.9;
+}
+
+.court-price {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 2px 4px;
+    border-radius: 4px;
+    margin-top: 2px;
+    font-size: 0.7rem;
+    color: #ccff00;
+}
+
+/* --- Layout Mapping REVERSED (Vertical Flip) --- */
+
+/* TOP ROW (Previously Bottom) */
+/* Cancha 8 - F7 Natural */
+.court-8 {
+    grid-column: 1 / span 6;
+    grid-row: 1 / span 1;
+    background-color: #388e3c;
+    /* Natural */
+}
+
+/* Cancha 9 - F11 Natural */
+.court-9 {
+    grid-column: 7 / span 6;
+    grid-row: 1 / span 1;
+    background-color: #2e7d32;
+    /* Natural Darker */
+}
+
+/* MIDDLE ROW (Previously Mid, now Row 2) */
+/* Mid Left (Cancha 3 - F6) */
+.court-3 {
+    grid-column: 1 / span 3;
+    grid-row: 2 / span 1;
+}
+
+/* Mid Center (Cancha 4 - F6) */
+.court-4 {
+    grid-column: 4 / span 3;
+    grid-row: 2 / span 1;
+}
+
+/* Mid Right (Cancha 5 - F6) */
+.court-5 {
+    grid-column: 7 / span 4;
+    grid-row: 2 / span 1;
+}
+
+/* Mid Side-Bar (Cancha 6 - F7) */
+.court-6 {
+    grid-column: 11 / span 2;
+    grid-row: 2 / span 1;
+    background-color: #00838f !important;
+}
+
+/* BOTTOM ROWS (Previously Top) */
+/* Bottom Left Big Box (Cancha 7 - F9) - Spans last 2 rows */
+.court-7 {
+    grid-column: 1 / span 6;
+    grid-row: 3 / span 2;
+    background-color: #006064;
+}
+
+/* Bottom Right Stacked Box Upper (Cancha 1 - F5) - Row 3 */
+.court-1 {
+    grid-column: 7 / span 6;
+    grid-row: 3 / span 1;
+}
+
+/* Bottom Right Stacked Box Lower (Cancha 2 - F5) - Row 4 */
+.court-2 {
+    grid-column: 7 / span 6;
+    grid-row: 4 / span 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .map-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        height: auto;
+    }
+
+    .court-node {
+        height: 100px;
+        width: 100%;
+        margin-bottom: 5px;
+    }
+}
+
+/* Legend */
+.map-legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 15px;
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+}
